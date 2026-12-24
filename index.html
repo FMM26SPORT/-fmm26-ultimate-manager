@@ -9307,7 +9307,18 @@ window.baseClube=(clubs,nome,done)=>{
 #app .hub-hint{display:none!important}
 @media (orientation:landscape){#app .hub-strip{grid-template-columns:repeat(5,minmax(0,1fr))!important}body:has(#app.athome){padding-left:env(safe-area-inset-left,0px)!important}}
 </style>
-</body></html>
+<style id="fix-tecnico-deitado">
+@media (orientation:landscape) and (max-height:600px){
+html body nav.bn{width:96px!important;box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;padding-left:0!important;padding-right:0!important}
+html body nav.bn button{width:100%!important;min-width:0!important;min-height:52px!important;flex:1 0 auto!important;padding:4px 2px!important;margin-left:0!important;margin-right:0!important;font-size:11px!important;letter-spacing:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;overflow:hidden!important}
+html body nav.bn button *{font-size:11px!important;letter-spacing:0!important;margin:0!important;max-width:100%!important}
+html body #app:has(~nav.bn),html body:has(nav.bn) #app{margin-left:20px!important;margin-right:0!important;width:auto!important;max-width:none!important}
+html body .bar{top:auto!important;bottom:0!important;left:96px!important;right:0!important;width:auto!important;max-width:none!important;transform:none!important;height:52px!important;min-height:0!important;padding:4px 10px!important;box-sizing:border-box!important}
+html body:has(.bar) #app{padding-bottom:64px!important}
+html body:has(.gd.fab:not([hidden])) #app{padding-bottom:70px!important}
+html body #app .pt2{width:100%!important;max-width:440px!important;margin-left:auto!important;margin-right:auto!important}
+}
+</style></body></html>
 <script>
 /* FMM26 PATCH · data visível e galeria de troféus nos dois modos de carreira */
 (function(){
