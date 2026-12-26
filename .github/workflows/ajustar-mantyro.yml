@@ -1,0 +1,42 @@
+
+name: Ajustar nome do MANTYRO
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ajustar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Atualizar index.html
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          p = Path("index.html")
+          s = p.read_text(encoding="utf-8")
+
+          s = s.replace(
+              'href="manifest.webmanifest"',
+              'href="manifest.json"'
+          )
+          s = s.replace(
+              '<title>FMM 26 Ultimate Manager</title>',
+              '<title>MANTYRO — Player &amp; Manager</title>'
+          )
+
+          p.write_text(s, encoding="utf-8")
+          PY
+
+      - name: Salvar alterações
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Atualiza identidade MANTYRO"
+          git push
