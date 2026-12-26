@@ -1,4 +1,4 @@
-const CACHE = 'fmm26-shell-v9';
+const CACHE = 'fmm26-shell-v10';
 const IMGC = 'fmm26-img-v1';
 const IMG_MAX = 150;
 
